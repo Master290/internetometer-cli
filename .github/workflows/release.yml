@@ -18,6 +18,9 @@ jobs:
             arch: amd64
           - os: linux
             arch: arm64
+          - os: linux
+            arch: arm
+            goarm: '7'
           - os: windows
             arch: amd64
           - os: darwin
@@ -38,6 +41,7 @@ jobs:
         env:
           GOOS: ${{ matrix.os }}
           GOARCH: ${{ matrix.arch }}
+          GOARM: ${{ matrix.goarm }}
         run: |
           BINARY_NAME="internetometer-${{ matrix.os }}-${{ matrix.arch }}"
           if [ "${{ matrix.os }}" = "windows" ]; then BINARY_NAME+=".exe"; fi
@@ -47,6 +51,7 @@ jobs:
         env:
           GOOS: ${{ matrix.os }}
           GOARCH: ${{ matrix.arch }}
+          GOARM: ${{ matrix.goarm }}
         run: |
           BINARY_NAME="prom-exporter-${{ matrix.os }}-${{ matrix.arch }}"
           if [ "${{ matrix.os }}" = "windows" ]; then BINARY_NAME+=".exe"; fi
